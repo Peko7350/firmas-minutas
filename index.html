@@ -74,6 +74,8 @@
                     loading.classList.add('hidden');
                     content.classList.remove('hidden');
                     asuntoTexto.innerText = docSnap.data().asunto;
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = 200;
                 } else {
                     loading.innerText = "La minuta no existe o ya fue procesada.";
                 }
@@ -88,10 +90,6 @@
         const ctx = canvas.getContext('2d');
         let isDrawing = false;
         let modoUpload = false; // true = Subir archivo, false = Dibujar
-
-        // Ajustar resolución del canvas para que no se vea pixeleado
-        canvas.width = canvas.offsetWidth;
-        canvas.height = 200;
 
         // * Eventos Mouse
         canvas.addEventListener('mousedown', (e) => { isDrawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); });
